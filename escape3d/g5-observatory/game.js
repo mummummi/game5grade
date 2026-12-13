@@ -931,7 +931,7 @@ const room2 = {
     if (r.rideT === undefined) {
       if (r.s === undefined) r.s = a.flag('stopped') ? PATH.bay : PATH.arcS0 - 9;
       let v; const stopped = a.flag('stopped');
-      if (stopped) { let d = ((PATH.bay - r.s) % PATH.total + PATH.total) % PATH.total; if (d > PATH.total - .02) d = 0; v = d < .005 ? 0 : Math.min(Math.max(pathSpeed(r.s), 2.4), Math.max(.18, Math.sqrt(2 * .45 * d))); if (v * dt >= d) { r.s = PATH.bay; v = 0; } else r.s += v * dt; r.atBay = v === 0; }
+      if (stopped) { let d = ((PATH.bay - r.s) % PATH.total + PATH.total) % PATH.total; if (d > PATH.total - .02) d = 0; v = d < .005 ? 0 : Math.min(Math.max(pathSpeed(r.s), 9), Math.max(.18, Math.sqrt(2 * .45 * d))); if (v * dt >= d) { r.s = PATH.bay; v = 0; } else r.s += v * dt; r.atBay = v === 0; }
       else { v = pathSpeed(r.s); r.s = (r.s + v * dt) % PATH.total; r.atBay = false; }
       r.v = v; cabinPlace(cab, r.s); r.wheel.rotation.y -= (pathAt(r.s).x < EXIT_X + .5 ? v : 0) * dt / WR;
       cab.light.intensity = 2.0 + (stopped ? 0 : .5 * Math.sin(tt * 17) * Math.sin(tt * 3.1));

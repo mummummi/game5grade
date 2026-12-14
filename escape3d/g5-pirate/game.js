@@ -297,7 +297,7 @@ const room3 = {
     if (t > 8.5 && !r.m2) { r.m2 = 1; a.toast('저 섬이에요! 등대 아래 바닷가에 누가 손을 흔들어요… 우리 반 친구들과 선생님이에요!', 3400); }
     r.kids.forEach((p, i) => { p.arms[i % 2].rotation.x = -2.6 + Math.sin(tt * 6 + i) * .4; p.g.position.y = 30 * .18 - .1 + (t > 9 ? Math.abs(Math.sin(tt * 5 + i)) * .3 : 0); }); r.tch.arms[1].rotation.x = -2.4 + Math.sin(tt * 4) * .3;
     fwStep(r.fw, t - 11, live, a);
-    camApply(r, a, { x: 0, z: -8.8, yaw: Math.sin(tt * .3) * .03, pitch: .05 + sm(t, 11, 13) * .18 });
+    const cu = sm(t, .2, 2.2); camApply(r, a, { x: 1.6 * cu, z: -8.8 - 3.6 * cu, yaw: Math.sin(tt * .3) * .03, pitch: .02 + sm(t, 11, 13) * .2 }, cu * .8);
     if (t > 12.5 && !r.m3) { r.m3 = 1; a.toast('선생님: “얘들아, 무사했구나! 친구들이 환영 불꽃놀이를 준비했단다!”', 3400); }
     fadeTo(r, sm(t, 17, 18.5)); if (t > 18.7 && !r.wonT) { r.wonT = 1; if (!(S && S.won)) a.win(); }
   },

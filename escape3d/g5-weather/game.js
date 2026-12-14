@@ -104,7 +104,7 @@ const TX = 0, TZ = -2.2;
 const room2 = {
   id: 'lab', name: '구름 실험실',
   bounds: { type: 'rect', hw: 8.6, hd: 5.6 },
-  start: { x: -7.0, z: 3.6, yaw: .6 }, backStart: { x: -7.0, z: 3.6, yaw: .6 },
+  start: { x: -7.0, z: 3.6, yaw: -.7 }, backStart: { x: -7.0, z: 3.6, yaw: -.7 },
   bg: 0x16202a, exposure: 1.15, models: [], decoys: ['sensor', 'papers', 'sink'],
   sparkY: { typhoon: 2.4, freezer: 1.8, jar: 1.8, door: 2.8, back: 2.6, sensor: 3.4, papers: .4, sink: 1.4 },
   intro: '🧪 <b>구름 실험실</b><br>휘이잉—! 실험실 한가운데 유리 통 속에서 <b>작은 태풍</b>이 맹렬하게 돌고 있어요. 종이가 날리고 머리카락이 휘날려요!',
@@ -121,7 +121,7 @@ const room2 = {
     /* 태풍 모형 유리 통 + 실험대 */
     const tg = new THREE.Group(); tg.position.set(TX, 0, TZ); P.add(tg); tg.add(at(cyl(1.8, 1.9, .9, M(0x37474f, { r: .5 }), 28), 0, .45, 0)); tg.add(at(cyl(1.7, 1.7, 3.2, M(0xbfe3f5, { t: true, op: .16, r: .05 }), 28, 1, true), 0, 2.5, 0)); tg.add(at(cyl(1.75, 1.75, .12, M(0x546e7a), 28), 0, 4.1, 0)); r.fan = new THREE.Group(); r.fan.position.y = 4.2; tg.add(r.fan); for (let i = 0; i < 4; i++) { const bl = at(box(1.3, .03, .25, M(0xb0bec5)), .65, 0, 0); const bg = new THREE.Group(); bg.rotation.y = i * Math.PI / 2; bg.add(bl); r.fan.add(bg); }
     r.swirl = []; const sT = glowTex(c, '230,240,255'); for (let i = 0; i < 90; i++) { const s = sprite(c, sT, .35, .7, false); P.add(s); r.swirl.push({ s, a: rr() * Math.PI * 2, y: rr(), rad: .2 + rr() * 1.3 }); } r.eye = sprite(c, glowTex(c, '255,255,255'), .5, .4, false); r.eye.position.set(TX, 2.5, TZ); P.add(r.eye);
-    const tl = label(c, 2.6, .4, '🌀 태풍 모형 (풍속 센서 연결)', '#263238', '#ffeb3b', 24); tl.position.set(0, .7, 1.93); tg.add(tl); r.panel = screen(c, 1.0, .5, 200, 100, (g, w, h) => { g.fillStyle = '#102030'; g.fillRect(0, 0, w, h); TXT(g, 'FAN ON', w / 2, h / 2, 40, '#ff5252'); }); r.panel.position.set(0, .45, 1.95); tg.add(r.panel); r.panel2 = screen(c, 1.0, .5, 200, 100, (g, w, h) => { g.fillStyle = '#102030'; g.fillRect(0, 0, w, h); TXT(g, 'FAN OFF', w / 2, h / 2, 40, '#69f0ae'); }); r.panel2.position.set(0, .45, 1.951); r.panel2.visible = false; tg.add(r.panel2);
+    const tl = label(c, 2.6, .4, '🌀 태풍 모형 (풍속 센서 연결)', '#263238', '#ffeb3b', 24); tl.position.set(0, .74, 1.93); tg.add(tl); r.panel = screen(c, .8, .3, 200, 76, (g, w, h) => { g.fillStyle = '#102030'; g.fillRect(0, 0, w, h); TXT(g, 'FAN ON', w / 2, h / 2, 40, '#ff5252'); }); r.panel.position.set(0, .3, 1.95); tg.add(r.panel); r.panel2 = screen(c, .8, .3, 200, 76, (g, w, h) => { g.fillStyle = '#102030'; g.fillRect(0, 0, w, h); TXT(g, 'FAN OFF', w / 2, h / 2, 40, '#69f0ae'); }); r.panel2.position.set(0, .3, 1.951); r.panel2.visible = false; tg.add(r.panel2);
     const bench = new THREE.Group(); bench.position.set(TX + 2.6, 0, TZ + 1.8); P.add(bench); bench.add(at(box(1.6, .9, .8, M(0xeceff1)), 0, .45, 0)); bench.add(at(box(1.0, .5, .05, M(0x263238)), 0, 1.2, -.3)); const bpl = label(c, .9, .4, '태풍 A · B', '#263238', '#80deea', 30); bpl.position.set(0, 1.2, -.27); bench.add(bpl);
     col(TX, TZ, 2.1); col(TX + 2.6, TZ + 1.8, .8); obj('typhoon', bench, [TX + 2.6, TZ + 3.2], '태풍 실험대', 2.0);
     r.papers = []; for (let i = 0; i < 10; i++) { const p = new THREE.Mesh(new THREE.PlaneGeometry(.3, .4), M(0xffffff, { side: THREE.DoubleSide })); P.add(p); r.papers.push({ p, o: rr() * 9, rad: 2.5 + rr() * 2 }); } const ppH = new THREE.Group(); ppH.position.set(TX - 3.2, 0, TZ + 2.4); P.add(ppH); ppH.add(hitBox(c, 1.4, .3, 1.4)); obj('papers', ppH, [TX - 3.2, TZ + 3.6], '날아다니는 종이', 1.8);
@@ -187,7 +187,7 @@ const BX = 0, BZ = -4.0, OX = 8.6, OZ = -6.6;
 const room3 = {
   id: 'roof', name: '옥상 기상대',
   bounds: { type: 'rect', hw: 11.4, hd: 9.4 },
-  start: { x: -8.6, z: 7.6, yaw: .7 },
+  start: { x: -8.6, z: 7.6, yaw: -.7 },
   bg: 0x8fa3b3, exposure: 1.05, models: [], decoys: ['tower', 'solar', 'bench'],
   sparkY: { anemo: 3.4, rain: 1.6, balloon: 4.0, tower: 3.2, solar: 1.2, bench: 1.0, back: 2.6 },
   intro: '🎈 <b>옥상 기상대</b><br>도시가 한눈에 내려다보여요! 먹구름이 걷히는 중이에요. 저 <b>기상 풍선</b>을 띄우면 박사님께 신호가 간대요. 배지 3개를 모아요!',
